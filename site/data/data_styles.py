@@ -1,6 +1,6 @@
 # Design styles for DecorWall LA - the /styles/ section.
 # Copy written in DecorWall LA's own voice. Prices only where Stefan's accepted set maps:
-# full-built-in -> full media wall from $7,500; shiplap-panels -> accent wall from $2,500.
+# full-built-in -> full media wall from $7,500; shiplap-panels -> accent wall from $3,500.
 # All other styles are "priced by design" - no invented numbers.
 STYLES = [
 {
@@ -73,7 +73,7 @@ STYLES = [
  "tagline": "Painted shiplap with a solid wood mantel beam - the warm, familiar wall, built to furniture standard.",
  "image": "shiplap-panels.webp",
  "alt": "White shiplap feature wall with a natural wood mantel beam and a linear electric fireplace under the TV",
- "price_from": 2500,
+ "price_from": 3500,
  "services": ["accent-walls", "fireplace-walls"],
  "paragraphs": [
   "Shiplap is the friendliest wall in the catalog: horizontal painted boards, a chunky natural-wood mantel beam, and an electric fireplace below the TV. It brings farmhouse warmth into a room without turning the whole house into a theme.",

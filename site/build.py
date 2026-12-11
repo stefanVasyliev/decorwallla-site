@@ -18,13 +18,13 @@ PREVIEW = "--preview" in sys.argv
 OUT = os.path.join(ROOT, "preview" if PREVIEW else "dist")
 
 BASE = "https://decorwallla.com"
-PHONE = "(213) 913-5312"
-PHONE_TEL = "+12139135312"
+PHONE = "(213) 868-0746"
+PHONE_TEL = "+12138680746"
 EMAIL = "hello@decorwallla.com"
 INSTAGRAM = "decorwallla"
-WHATSAPP = "12135211263"  # WhatsApp number, digits only with country code
+WHATSAPP = "12138680746"  # company phone, as on the live site
 FORM_ACTION = "https://formsubmit.co/hello@decorwallla.com"
-ASSET_V = "20261031"
+ASSET_V = "20261210"
 
 def esc(s): return html.escape(s, quote=True)
 
@@ -58,12 +58,39 @@ NAV = [("Media Walls", "/tv-media-walls/"), ("Slat Walls", "/walnut-slat-walls/"
 
 # ------------------------------------------------------------------ page shell
 
+# Extra services that have hub pages but no generator service entry (their hub pages
+# are kept as static files in dist/); their starting prices feed the business schema.
+EXTRA_OFFERS = [
+    ("Built-In Entertainment Centers", "/built-in-entertainment-centers/", 8500),
+    ("Fluted Panel Walls", "/fluted-panel-walls/", 3900),
+    ("Wainscoting & Wall Molding", "/wainscoting-wall-molding/", 3500),
+    ("LED Backlit Feature Walls", "/led-backlit-walls/", 4500),
+    ("Bedroom & Headboard Walls", "/bedroom-headboard-walls/", 3900),
+]
+
 def schema_business():
+    offers = [({"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": BASE + "/" + s["slug"] + "/"},
+                "priceSpecification": {"@type": "PriceSpecification", "minPrice": s["price_from"], "priceCurrency": "USD"}})
+               for s in SERVICES]
+    offers += [({"@type": "Offer", "itemOffered": {"@type": "Service", "name": name, "url": BASE + path},
+                 "priceSpecification": {"@type": "PriceSpecification", "minPrice": price, "priceCurrency": "USD"}})
+                for name, path, price in EXTRA_OFFERS]
     return json.dumps({
-        "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "DecorWall LA",
-        "url": BASE + "/", "email": EMAIL, "telephone": PHONE_TEL, "priceRange": "$$",
+        "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": BASE + "/#business",
+        "name": "DecorWall LA", "url": BASE + "/", "email": EMAIL, "telephone": PHONE_TEL,
+        "logo": BASE + "/assets/logo.webp", "image": BASE + "/assets/styles/full-built-in.webp",
+        "priceRange": "$$$", "currenciesAccepted": "USD",
+        "description": "Custom TV media walls, walnut slat walls, stone and marble feature walls, electric fireplace walls, built-ins and decorative panels designed and installed across Los Angeles and nearby cities.",
         "address": {"@type": "PostalAddress", "addressLocality": "Los Angeles", "addressRegion": "CA", "addressCountry": "US"},
-        "areaServed": "Los Angeles and surrounding cities within 40 miles"})
+        "geo": {"@type": "GeoCoordinates", "latitude": 34.0522, "longitude": -118.2437},
+        "areaServed": [{"@type": "City", "name": c[1] + ", CA"} for c in CITIES],
+        "sameAs": ["https://www.instagram.com/decorwallla/", "https://www.facebook.com/profile.php?id=61595888791500"],
+        "contactPoint": {"@type": "ContactPoint", "telephone": PHONE_TEL, "email": EMAIL, "contactType": "sales",
+                         "areaServed": "US-CA", "availableLanguage": ["English", "Russian"]},
+        "knowsAbout": ["media walls", "TV wall design", "walnut slat walls", "fluted panels",
+                       "stone and marble feature walls", "electric fireplace walls", "built-in entertainment centers",
+                       "wainscoting", "LED lighting"],
+        "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Wall design and installation services", "itemListElement": offers}})
 
 def head(title, desc, path, extra_schema=""):
     canon = BASE + path
@@ -82,7 +109,11 @@ def head(title, desc, path, extra_schema=""):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{BASE}/assets/logo.webp">
+<meta property="og:site_name" content="DecorWall LA">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="{BASE}/assets/styles/full-built-in.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0e0e0e">
 <link rel="icon" href="/assets/logo-black.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,7 +229,7 @@ def band(title="Get a free design preview of <strong>your room</strong>",
   <div class="actions"><a href="#estimate" class="btn-primary">Request my free preview</a>{WA_BTN}</div>
 </div></section>"""
 
-BUDGETS = ["$2,500 - $5,000", "$5,000 - $8,000", "$8,000 - $12,000", "$12,000+", "Not sure yet"]
+BUDGETS = ["$3,500 - $6,000", "$6,000 - $8,000", "$8,000 - $12,000", "$12,000+", "Not sure yet"]
 CAMERA = ('<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
           '<path d="M2 5.5h2.5L6 3.5h4l1.5 2H14v7H2z"/><circle cx="8" cy="9" r="2.3"/></svg>')
 
@@ -220,6 +251,7 @@ def form_block(city=None, svc=None):
   <form action="{FORM_ACTION}" method="post" enctype="multipart/form-data" data-form>
     <fieldset class="opt"><legend>Project</legend>{chips("service", [s["name"] for s in SERVICES] + ["Not sure yet"], svc["name"] if svc else None)}</fieldset>
     <fieldset class="opt"><legend>Budget <small>optional</small></legend>{chips("budget", BUDGETS)}</fieldset>
+    <fieldset class="opt"><legend>How did you find us? <small>optional</small></legend>{chips("found_us", ["Google", "ChatGPT / AI", "Instagram", "Yelp", "Friend or referral", "Other"])}</fieldset>
     <fieldset class="opt"><legend>Your room</legend>
       <label class="file" data-file><input type="file" name="photos" accept="image/*" multiple><span>{CAMERA}<span data-file-label>Add photos</span></span></label>
       <p class="opt-hint">One photo of the wall is enough for a first concept.</p>
@@ -377,7 +409,7 @@ def city_hub(city):
     title = f'Media Walls & Decorative Panels in {name}, CA | DecorWall LA'
     desc = f'Custom media walls, walnut slat walls, stone feature walls and fireplace walls in {name}, CA. Free design preview, written estimates, installs across {city["county"]} County.'
     faqs = [
-        (f"How much does a media wall cost in {name}?", f"In {name}, TV accent walls start at $2,500, full custom media walls at $7,500 and stone and marble walls at $9,800. Every project gets a written estimate after a free design preview based on a photo of your room."),
+        (f"How much does a media wall cost in {name}?", f"In {name}, TV accent walls start at $3,500, full custom media walls at $7,500 and stone and marble walls at $9,800. Every project gets a written estimate after a free design preview based on a photo of your room."),
         (f"Do you really serve {name}?", f"Yes. {name} is about {city['miles']} miles from our Los Angeles base, inside our standard service area. Design, delivery and installation run on the same schedule as our Los Angeles projects."),
         (f"What areas of {name} do you cover?", f"All of {name}, including {', '.join(city['hoods'])}. If you are near the city line, send the form anyway - we cover the surrounding area within roughly 40 miles of Los Angeles."),
         (f"How do I start a project in {name}?", "Send a photo of your room through the estimate form. We reply with a design concept for your wall and a written estimate range - free, with no visit required."),
@@ -385,7 +417,7 @@ def city_hub(city):
     lede = (f"DecorWall LA designs and builds custom TV media walls, walnut slat walls, stone feature walls and fireplace walls in {name}. "
             f"{city['housing'][:1].upper() + city['housing'][1:]} - and one well-built wall is usually what finishes them.")
     body = "".join([
-        page_head([("Service Areas", "/service-areas/"), (name, None)], f'Media walls in <strong>{name}</strong>', lede, 2500),
+        page_head([("Service Areas", "/service-areas/"), (name, None)], f'Media walls in <strong>{name}</strong>', lede, 3500),
         sec(sec_head(f'Our services in <strong>{name}</strong>') + '<div class="cards five">' + "".join(service_card(s, city) for s in SERVICES) + "</div>"),
         sec(sec_head(f'Working in <strong>{name}</strong>') + f"""<div class="prose"><p>{name} homes are {city['housing']}. Neighborhoods we serve include {', '.join(city['hoods'])} - the area around {city['landmark']}. Every project starts from a photo of your actual room, so proportions, materials and lighting are designed for your space, not copied from a showroom wall.</p>
 <p>From the first concept to the final walkthrough you deal with one crew and one written estimate. No day-rate surprises, no scope creep after the build starts.</p></div>""", paper=True),
@@ -450,8 +482,8 @@ def style_page(st):
     return path, head(f'{st["name"]} Media Wall Style | DecorWall LA', desc, path) + body + footer()
 
 def cost_page():
-    rows = [("TV accent wall (panels + floating cabinet)", "from $2,500"), ("Walnut slat wall (TV section)", "from $2,500"),
-            ("Accent wall - decorative panels, one wall", "from $2,500"), ("Electric fireplace wall", "from $5,900"),
+    rows = [("TV accent wall (panels + floating cabinet)", "from $3,500"), ("Walnut slat wall (TV section)", "from $3,500"),
+            ("Accent wall - decorative panels, one wall", "from $3,500"), ("Electric fireplace wall", "from $5,900"),
             ("Full custom media wall (built-ins, lighting)", "from $7,500"), ("Stone & marble feature wall", "from $9,800"),
             ("Whole-home accent package", "by written quote")]
     trs = "".join(f'<tr><td>{a}</td><td>{b}</td><td><a class="btn-link" href="#estimate">Get quote{ARROW}</a></td></tr>' for a, b in rows)
@@ -469,7 +501,7 @@ def cost_page():
         form_block(),
     ])
     return "/cost/", head("Media Wall Cost in Los Angeles | DecorWall LA",
-        "Media wall cost in Los Angeles: accent walls from $2,500, full media walls from $7,500, stone and marble from $9,800. What drives the price and what the estimate covers.", "/cost/") + body + footer()
+        "Media wall cost in Los Angeles: accent walls from $3,500, full media walls from $7,500, stone and marble from $9,800. What drives the price and what the estimate covers.", "/cost/") + body + footer()
 
 def areas_page():
     groups = [("Los Angeles County", "Los Angeles"), ("Orange County", "Orange"), ("Ventura County edge", "Ventura")]
@@ -501,7 +533,7 @@ def projects_page():
         "Media wall design concepts by DecorWall LA: walnut slats, black marble, hidden doors and LED lighting, designed from real client rooms in Los Angeles.", "/projects/") + body + footer()
 
 FAQS_ALL = [
-    ("How much does a media wall cost?", "TV accent walls start at $2,500, full custom media walls at $7,500 and stone and marble walls at $9,800. Your written estimate follows a free design preview based on your room photo."),
+    ("How much does a media wall cost?", "TV accent walls start at $3,500, full custom media walls at $7,500 and stone and marble walls at $9,800. Your written estimate follows a free design preview based on your room photo."),
     ("What is a design preview?", "Our concept for your actual wall: layout, materials and lighting designed from a photo of your room, sent with an estimate range. Free, no visit, no obligation."),
     ("How long does a project take?", "Design and ordering typically take 1 to 3 weeks depending on materials. On site, a single accent wall takes 1 to 3 days and a full media wall 3 to 5 days."),
     ("Do you hide wires and equipment?", "Yes - concealed channels, ventilated equipment bays and flush access panels are standard in our designs."),
@@ -584,7 +616,7 @@ HOME_WHY = [
     ("Clean, fast installs", "Most walls are completed in days, not weeks. The room is protected, dust is controlled, and cleanup is included."),
 ]
 HOME_FAQS = [
-    ("How much does a media wall cost in Los Angeles?", "TV accent walls start at $2,500, full custom media walls at $7,500, and stone and marble feature walls at $9,800. Your exact number comes as a written estimate after a free design preview."),
+    ("How much does a media wall cost in Los Angeles?", "TV accent walls start at $3,500, full custom media walls at $7,500, and stone and marble feature walls at $9,800. Your exact number comes as a written estimate after a free design preview."),
     ("How does the free design preview work?", "Send a photo of your room through any form on this site. We design the wall for your space - layout, materials, lighting - and reply with the concept and a written estimate range. No visit, no obligation."),
     ("How long does installation take?", "Most media walls take 3 to 5 working days on site once materials are ready. Single accent walls often finish in 1 to 3 days."),
     ("Which areas do you serve?", "Los Angeles and surrounding cities within roughly 40 miles - from Malibu and Santa Monica to Pasadena, the San Gabriel Valley, Orange County and the South Bay."),
@@ -606,10 +638,10 @@ def home_how():
 # into it (Full Built-In -> Media Wall, Shiplap & Panels -> Accent Panels, both Roman clay styles -> Roman Clay).
 BUILD_LIST = [
     ("Media Wall", "full-built-in.webp", "from $7,500", "/tv-media-walls/"),
-    ("Slat Wall", "minimalist-tv-wall.webp", "from $2,500", "/walnut-slat-walls/"),
+    ("Slat Wall", "minimalist-tv-wall.webp", "from $3,500", "/walnut-slat-walls/"),
     ("Stone & Marble", "stone-marble.webp", "from $9,800", "/stone-marble-walls/"),
     ("Fireplace Wall", "fireplace-wall.webp", "from $5,900", "/fireplace-walls/"),
-    ("Accent Panels", "shiplap-panels.webp", "from $2,500", "/accent-walls/"),
+    ("Accent Panels", "shiplap-panels.webp", "from $3,500", "/accent-walls/"),
     ("Roman Clay", "roman-clay-fluted-oak.webp", "from $8,100", "/styles/roman-clay-fluted-oak/"),
     ("Floating Cabinet", "floating-cabinet.webp", "Priced by design", "/styles/floating-cabinet/"),
 ]

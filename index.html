@@ -147,7 +147,19 @@
      stage is sized by the script so the chosen wall width fills it. Materials are textures taken from
      DecorWall's own project photos. */
   .calc-side { position: sticky; top: 96px; }
-  .pv { position: relative; }
+  /* Photo preview: a real project photo that changes with every option picked.
+     The image crossfades (two stacked layers would jump on slow phones; a single img
+     with an opacity transition is smoother and cheaper). */
+  .pv-photo { margin: 0 0 14px; }
+  .pv-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 2px; transition: opacity .35s ease; }
+  .pv-photo img.is-fading { opacity: 0; }
+  .pv-photo figcaption { margin-top: 8px; color: rgba(255, 255, 255, 0.65); font-size: 13px; }
+  .pv { position: relative; --glow: rgba(255, 176, 98, .85); --glow-soft: rgba(255, 176, 98, .5); }
+  /* Room tone: a light room gets a pale floor, a dark room the warm wood floor. */
+  .pv.room-light .pv-floor { background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .08) 0 1px, transparent 1px calc(var(--ft) * 1.6)), linear-gradient(#d8c9b4, #c4b096); }
+  /* Panel layout: horizontal slats and wide panels redraw the wall in the finish colour. */
+  .pv-wall.lay-h { background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 2px, transparent 2px calc(var(--ft) * .55)), var(--fin, #5d4128); }
+  .pv-wall.lay-wide { background: repeating-linear-gradient(90deg, transparent 0 calc(var(--ft) * 3 - 2px), rgba(0, 0, 0, .25) calc(var(--ft) * 3 - 2px) calc(var(--ft) * 3)), var(--fin, #5d4128); }
   .pv-stage { --ft: 40px; position: relative; overflow: hidden; width: 100%; height: 300px; }
   .pv-floor {
     position: absolute; left: 0; right: 0; bottom: calc(var(--shift, 0px) * -1); height: calc(var(--ft) * .6);
@@ -157,8 +169,8 @@
   .pv-base { left: calc(var(--w) * var(--ft) / -2); bottom: 0; width: calc(var(--w) * var(--ft)); height: calc(var(--ft) * .33); background: linear-gradient(#f4f0ea, #e7e1d8); box-shadow: 0 -1px 0 rgba(255, 255, 255, .6), 0 -2px 4px rgba(0, 0, 0, .12); }
   .pv-slatled {
     left: calc(var(--w) * var(--ft) / -2); bottom: 0; width: calc(var(--w) * var(--ft)); height: calc(var(--h) * var(--ft));
-    background: repeating-linear-gradient(90deg, transparent 0 calc(var(--ft) * 1.5 - 2px), rgba(255, 196, 120, .95) calc(var(--ft) * 1.5 - 2px) calc(var(--ft) * 1.5));
-    filter: blur(1.5px) drop-shadow(0 0 4px rgba(255, 170, 80, .9));
+    background: repeating-linear-gradient(90deg, transparent 0 calc(var(--ft) * 1.5 - 2px), var(--glow) calc(var(--ft) * 1.5 - 2px) calc(var(--ft) * 1.5));
+    filter: blur(1.5px) drop-shadow(0 0 4px var(--glow));
   }
   .pv-mantel { left: calc((var(--fw) + 1) * var(--ft) / -2); bottom: calc(var(--ft) * 2.85); width: calc((var(--fw) + 1) * var(--ft)); height: calc(var(--ft) * .28); background: linear-gradient(#8a6038, #5e3d22); box-shadow: 0 calc(var(--ft) * .15) calc(var(--ft) * .2) rgba(0, 0, 0, .35); }
   /* Finish swatches in the chips */
@@ -205,7 +217,7 @@
     color: rgba(255, 255, 255, .85); font-size: clamp(9px, calc(var(--ft) * .26), 15px); line-height: 1.35;
   }
   .pv-tv b { display: block; font-size: 1.7em; font-weight: 400; letter-spacing: -0.02em; }
-  .pv-tv.is-glow { box-shadow: 0 0 calc(var(--ft) * .5) rgba(255, 176, 98, .8), 0 0 calc(var(--ft) * 1.6) rgba(255, 176, 98, .5); }
+  .pv-tv.is-glow { box-shadow: 0 0 calc(var(--ft) * .5) var(--glow), 0 0 calc(var(--ft) * 1.6) var(--glow-soft); }
   .pv-sb { left: calc(var(--sbw) * var(--ft) / -2); bottom: calc((var(--tvy) - var(--tvh) / 2 - .5) * var(--ft)); width: calc(var(--sbw) * var(--ft)); height: calc(var(--ft) * .2); border-radius: 2px; background: linear-gradient(#2a2a2a, #0e0e0e); box-shadow: 0 calc(var(--ft) * .08) calc(var(--ft) * .15) rgba(0, 0, 0, .35); }
   .pv-fire {
     left: calc(var(--fw) * var(--ft) / -2); bottom: calc(var(--ft) * 1.5); width: calc(var(--fw) * var(--ft)); height: calc(var(--ft) * 1.05);
@@ -225,7 +237,7 @@
     background: url(images/textures/walnut-slat.webp) 0 0 / calc(var(--ft) * 6) 100%; filter: saturate(.8) brightness(.8);
     box-shadow: 0 calc(var(--ft) * .25) calc(var(--ft) * .35) rgba(0, 0, 0, .35);
   }
-  .pv-console.is-lit { box-shadow: 0 calc(var(--ft) * .3) calc(var(--ft) * .5) rgba(255, 176, 98, .85); }
+  .pv-console.is-lit { box-shadow: 0 calc(var(--ft) * .3) calc(var(--ft) * .5) var(--glow); }
   .pv-builtin {
     left: calc(var(--w) * var(--ft) / -2); bottom: 0; width: calc(var(--w) * var(--ft)); height: calc(var(--ft) * 2.4);
     background:
@@ -234,7 +246,7 @@
     border-top: calc(var(--ft) * .1) solid #8a673f;
   }
   .pv-shelf { height: calc(var(--ft) * .13); background: linear-gradient(#7a5233, #4f321d); box-shadow: 0 calc(var(--ft) * .12) calc(var(--ft) * .14) rgba(0, 0, 0, .3); }
-  .pv-shelf.is-lit { box-shadow: 0 calc(var(--ft) * .15) calc(var(--ft) * .4) rgba(255, 176, 98, .9); }
+  .pv-shelf.is-lit { box-shadow: 0 calc(var(--ft) * .15) calc(var(--ft) * .4) var(--glow); }
   .pv-dim {
     left: calc(var(--w) * var(--ft) / -2 + 10px); bottom: calc(var(--ft) * -.62); width: calc(var(--w) * var(--ft) - 20px);
     display: flex; align-items: center; gap: 8px; color: rgba(14, 14, 14, .75); font-size: 11px; white-space: nowrap;
@@ -283,6 +295,10 @@
     .calc-body { grid-template-columns: 1fr; }
     /* Phones and tablets: the preview stays pinned under the header while the options scroll past. */
     .calc-side { position: sticky; top: 64px; z-index: 5; order: -1; margin: 0 calc(var(--pad) * -1); padding: 8px var(--pad) 10px; background: var(--ink); box-shadow: 0 14px 18px -8px var(--ink); }
+    /* On phones the photo stays short so the options are reachable with one thumb. */
+    .pv-photo { margin-bottom: 10px; }
+    .pv-photo img { aspect-ratio: 16 / 7; }
+    .pv-photo figcaption { margin-top: 6px; font-size: 12px; }
     .pv-cap { margin-top: 6px; font-size: 11px; }
     /* The bottom bar already shows the estimate on small screens. */
     .calc-total { display: none; }
@@ -418,6 +434,10 @@
       <div class="calc-body" id="builder">
         <form class="calc-form" data-calc></form>
         <div class="calc-side">
+          <figure class="pv-photo">
+            <img data-pv-img src="/assets/styles/minimalist-tv-wall.webp" alt="Wall design preview" fetchpriority="high">
+            <figcaption data-pv-photo-cap>Walnut Slat Wall</figcaption>
+          </figure>
           <div class="pv" data-pv aria-hidden="true">
             <div class="pv-stage" data-stage>
               <div class="pv-floor"></div>
@@ -705,17 +725,17 @@
 
   const PROJECTS = [
     { id: 'media',  name: 'TV Media Wall',                  from: 7500, finish: 'media' },
-    { id: 'slat',   name: 'Walnut Slat Wall',               from: 2500, finish: 'slat' },
+    { id: 'slat',   name: 'Walnut Slat Wall',               from: 3500, finish: 'slat' },
     { id: 'stone',  name: 'Stone & Marble Wall',            from: 9800, finish: 'stone' },
     { id: 'fire',   name: 'Electric Fireplace Wall',        from: 5900, finish: 'fire' },
-    { id: 'accent', name: 'Accent Wall & Decorative Panels', from: 2500, finish: 'panels' },
+    { id: 'accent', name: 'Accent Wall & Decorative Panels', from: 3500, finish: 'panels' },
   ];
   // from: null means the style is priced by design.
   const STYLES = [
     { id: 'none',     name: 'No style yet',            from: 0 },
     { id: 'builtin',  name: 'Full Built-In',           from: 7500 },
     { id: 'clay-oak', name: 'Roman Clay & Fluted Oak', from: 8100 },
-    { id: 'shiplap',  name: 'Shiplap & Panels',        from: 2500 },
+    { id: 'shiplap',  name: 'Shiplap & Panels',        from: 3500 },
     { id: 'cabinet',  name: 'Floating Cabinet',        from: null },
     { id: 'clay',     name: 'Roman Clay Minimalist',   from: null },
     { id: 'minimal',  name: 'Minimalist TV Wall',      from: null },
@@ -783,7 +803,35 @@
     { id: 'removal',   name: 'Take down old TV or unit',  price: 40 },
   ];
 
-  const DEFAULT_PICK = { project: 'slat', style: 'none', width: '12', height: '9', finish: 'walnut', baseboard: 'keep', tv: '75', mount: 'tilt', wall: [], power: 'hidden', light: [], addons: [] };
+  // Visual-only options: they change the picture, not the price. Every one of them is
+  // included in the starting price, so the estimate barely moves when they change.
+  const LAYOUTS = [
+    { id: 'vertical',   name: 'Vertical slats' },
+    { id: 'horizontal', name: 'Horizontal slats' },
+    { id: 'wide',       name: 'Wide panels' },
+  ];
+  const LEDCOLORS = [
+    { id: 'warm',  name: 'Warm white',  glow: 'rgba(255, 176, 98, .85)',  soft: 'rgba(255, 176, 98, .5)' },
+    { id: 'cool',  name: 'Cool white',  glow: 'rgba(190, 220, 255, .85)', soft: 'rgba(190, 220, 255, .5)' },
+    { id: 'amber', name: 'Amber',       glow: 'rgba(255, 140, 40, .9)',   soft: 'rgba(255, 140, 40, .55)' },
+  ];
+  const ROOMS = [
+    { id: 'dark',  name: 'Dark room' },
+    { id: 'light', name: 'Light room' },
+  ];
+  // Real project photos, one per project and per style. The photo changes with every pick.
+  const PHOTOS = {
+    media: '/assets/styles/full-built-in.webp', slat: '/assets/styles/minimalist-tv-wall.webp',
+    stone: '/assets/styles/stone-marble.webp', fire: '/assets/styles/fireplace-wall.webp',
+    accent: '/assets/styles/shiplap-panels.webp', builtin: '/assets/styles/full-built-in.webp',
+    'clay-oak': '/assets/styles/roman-clay-fluted-oak.webp', shiplap: '/assets/styles/shiplap-panels.webp',
+    cabinet: '/assets/styles/floating-cabinet.webp', clay: '/assets/styles/roman-clay-minimalist.webp',
+    minimal: '/assets/styles/minimalist-tv-wall.webp',
+  };
+  // Base colour of each slat finish, used when the layout is drawn without the photo texture.
+  const FIN_COLORS = { walnut: '#5d4128', oak: '#b99a6b', 'white-oak': '#d9c6a8', teak: '#8a5a33', black: '#171717', gray: '#9a9a96' };
+
+  const DEFAULT_PICK = { project: 'slat', style: 'none', width: '12', height: '9', finish: 'walnut', layout: 'vertical', baseboard: 'keep', tv: '75', mount: 'tilt', wall: [], power: 'hidden', light: [], ledcolor: 'warm', room: 'dark', addons: [] };
 
   const PACKAGES = [
     { id: 'essential', name: 'Slat Accent', sub: 'Warm wood behind the TV, done right.', img: 'images/hero-5.webp', pos: '50% 22%',
@@ -836,6 +884,8 @@
     { key: 'width', type: 'radio', label: 'Wall width', note: 'shown to scale', items: WIDTHS, price: () => '' },
     { key: 'height', type: 'radio', label: 'Wall height', note: 'floor to ceiling', items: HEIGHTS, price: (o) => o.price ? '+' + money(o.price) : '' },
     { key: 'finish', type: 'radio', label: 'Slat finish', items: FINISHES, price: () => '', swatch: true },
+    { key: 'layout', type: 'radio', label: 'Panel layout', note: 'no extra cost', items: LAYOUTS, price: () => '',
+      hint: 'The direction of the slats changes the whole look of the wall - same price.' },
     { key: 'baseboard', type: 'radio', label: 'Baseboard', items: BASEBOARD, price: () => '',
       hint: 'Running the slats to the floor depends on the wall; we confirm it on site.' },
     { key: 'tv', type: 'radio', label: 'TV size', note: 'shown to scale', items: TVS, price: () => '' },
@@ -844,6 +894,9 @@
     { key: 'wall', type: 'checkbox', label: 'Wall & access', note: 'harder installs', items: WALL, price: (o) => '+' + money(o.price) },
     { key: 'power', type: 'radio', label: 'Cords & power', items: POWER, price: (o) => o.price ? money(o.price) : 'included' },
     { key: 'light', type: 'checkbox', label: 'Lighting', items: LIGHT, price: (o) => money(o.price) },
+    { key: 'ledcolor', type: 'radio', label: 'LED glow colour', note: 'no extra cost', items: LEDCOLORS, price: () => '',
+      hint: 'Warm, cool or amber - the glow in the preview changes with it.' },
+    { key: 'room', type: 'radio', label: 'Room tone', note: 'no extra cost', items: ROOMS, price: () => '' },
     { key: 'addons', type: 'checkbox', label: 'Add-ons', items: ADDONS, price: (o) => money(o.price),
       hint: 'Everything is drawn to scale in the preview and installed by our LA crew.' },
   ];
@@ -859,8 +912,8 @@
   function readPick() {
     const val = (k) => form.querySelector(`[name="${k}"]:checked`)?.value;
     const all = (k) => [...form.querySelectorAll(`[name="${k}"]:checked`)].map((i) => i.value);
-    return { project: val('project'), style: val('style'), width: val('width'), height: val('height'), finish: val('finish'), baseboard: val('baseboard'),
-      tv: val('tv'), mount: val('mount'), wall: all('wall'), power: val('power'), light: all('light'), addons: all('addons') };
+    return { project: val('project'), style: val('style'), width: val('width'), height: val('height'), finish: val('finish'), layout: val('layout'), baseboard: val('baseboard'),
+      tv: val('tv'), mount: val('mount'), wall: all('wall'), power: val('power'), light: all('light'), ledcolor: val('ledcolor'), room: val('room'), addons: all('addons') };
   }
   function setPick(pick) {
     const p = { ...DEFAULT_PICK, finish: defaultFinish(pick.style || 'none', pick.project || DEFAULT_PICK.project), ...pick };
@@ -926,7 +979,8 @@
     const h = byId(HEIGHTS, p.height).ft;
     const fin = byId(FINISHES, p.finish) || FINISHES[0];
     // Slat surfaces take the chosen finish; other materials draw as they are.
-    const surface = (tex) => SLAT_TEX.includes(tex) ? `tex-${fin.tex}" style="filter:${fin.fx}` : `tex-${tex}`;
+    // --fin carries the finish colour so the layout buttons can redraw slats without the photo texture.
+    const surface = (tex) => SLAT_TEX.includes(tex) ? `tex-${fin.tex}" style="filter:${fin.fx};--fin:${FIN_COLORS[fin.id] || '#5d4128'}` : `tex-${tex}`;
     const hasFire = p.project === 'fire' || p.addons.includes('fireplace');
     const tvw = tv.w ? tv.w / 12 : 0;
     const tvh = tv.h ? tv.h / 12 : 0;
@@ -937,7 +991,14 @@
     scalePreview(w, h, Math.max(tvy + tvh / 2, hasFire ? 2.6 : 0, p.addons.includes('shelves') ? 6.2 : 0) + 0.5);
     room.style.cssText = `--w:${w};--h:${h};--tvw:${tvw};--tvh:${tvh};--tvy:${tvy};--col:${col};--sbw:${Math.min(tvw * 0.8 || 3, 3.6)};--fw:${Math.min(w * 0.6, 6)};--cw:${Math.min(w * 0.75, 10)}`;
 
-    let html = `<div class="pv-wall ${surface(look.wall)}"></div>`;
+    // Panel layout redraws slat walls: horizontal lines or wide panels instead of vertical slats.
+    const layCls = p.layout === 'horizontal' ? ' lay-h' : p.layout === 'wide' ? ' lay-wide' : '';
+    // LED glow colour and room tone live on the preview, so every button changes the picture.
+    const led = byId(LEDCOLORS, p.ledcolor) || LEDCOLORS[0];
+    pv.style.setProperty('--glow', led.glow);
+    pv.style.setProperty('--glow-soft', led.soft);
+    pv.classList.toggle('room-light', p.room === 'light');
+    let html = `<div class="pv-wall${layCls} ${surface(look.wall)}"></div>`;
     if (p.light.includes('slatled') && SLAT_TEX.includes(look.wall)) html += `<div class="pv-slatled"></div>`;
     if (col) html += `<div class="pv-col ${surface(look.col)}"></div>`;
     if (p.baseboard !== 'remove') html += `<div class="pv-base"></div>`;
@@ -965,6 +1026,30 @@
     pvCeil.textContent = `Ceiling ${h} ft`;
   }
 
+  // ----- Photo preview: a real project photo that changes with every pick -----
+  const pvImg = document.querySelector('[data-pv-img]');
+  const pvPhotoCap = document.querySelector('[data-pv-photo-cap]');
+  function updatePhoto(p) {
+    const key = p.style !== 'none' ? p.style : p.project;
+    const src = PHOTOS[key] || PHOTOS[p.project];
+    const fin = byId(FINISHES, p.finish);
+    const cap = `${lookName(p)}${hasSlats(p) && fin ? ' · ' + fin.name : ''}`;
+    pvPhotoCap.textContent = cap;
+    pvImg.alt = cap + ' - design concept';
+    if (pvImg.getAttribute('src') !== src) {
+      // Swap at once (the photo is preloaded, so it is already cached); the fade
+      // only softens the cut. The timer is a fallback for a slow or failed load,
+      // so the picture never stays invisible.
+      pvImg.classList.add('is-fading');
+      pvImg.src = src;
+      const show = () => pvImg.classList.remove('is-fading');
+      pvImg.onload = show;
+      setTimeout(show, 400);
+    }
+  }
+  // Preload every photo once, so switching is instant even on a slow connection.
+  Object.values(PHOTOS).forEach((s) => { const i = new Image(); i.src = s; });
+
   // ----- Totals, quote links -----
   const totalEl = document.querySelector('[data-total]');
   const noteEl = document.querySelector('[data-total-note]');
@@ -987,6 +1072,7 @@
     fireBox.disabled = p.project === 'fire';
     // Options only shown where they apply.
     form.querySelector('[data-group="finish"]').hidden = !hasSlats(p);
+    form.querySelector('[data-group="layout"]').hidden = !hasSlats(p);
     form.querySelector('[data-group="mount"]').hidden = p.tv === 'none';
     form.querySelector('input[value="mantel"]').disabled = !(p.project === 'fire' || p.addons.includes('fireplace'));
     form.querySelector('input[value="slatled"]').disabled = !hasSlats(p);
@@ -1020,12 +1106,16 @@
       'Hi DecorWall! I would like a quote:',
       ...q.lines.map(([name]) => '• ' + name),
       p.tv !== 'none' ? `• TV: ${byId(TVS, p.tv).name}` : null,
+      hasSlats(p) && p.layout !== 'vertical' ? `• Layout: ${byId(LAYOUTS, p.layout).name}` : null,
+      p.ledcolor !== 'warm' ? `• LED: ${byId(LEDCOLORS, p.ledcolor).name}` : null,
+      p.room !== 'dark' ? `• Room: ${byId(ROOMS, p.room).name}` : null,
       pkg ? `Package: ${pkg.name}` : null,
       `Estimate on the site: ${big}`,
     ].filter(Boolean).join('\n');
     quoteBtn.href = waLink(summary);
     syncForm(p, summary, big);
     drawPreview(p);
+    updatePhoto(p);
   }
 
   // The estimate form further down picks up what was built here: the project chip, and the full

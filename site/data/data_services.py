@@ -1,5 +1,5 @@
 # Services for DecorWall LA. Fields used by build.py templates.
-# Prices: Stefan's accepted v1 set (TV accent from $2,500; full media wall from $7,500;
+# Prices: Stefan's accepted v1 set (TV accent from $3,500; full media wall from $7,500;
 # stone & marble from $9,800). Fireplace from $5,900 is a placeholder for Stefan to confirm.
 SERVICES = [
 {
@@ -23,13 +23,13 @@ SERVICES = [
  "slug": "walnut-slat-walls",
  "name": "Walnut Slat Walls",
  "short": "walnut slat wall",
- "price_from": 2500,
+ "price_from": 3500,
  "hero_line": "Real walnut slat and fluted panel walls that warm up a TV wall, entry or bedroom - installed clean, straight and finished edge to edge.",
  "materials": ["real walnut veneer acoustic slats", "fluted MDF panels painted to match", "matte black backing felt", "matching walnut trim and edge profiles", "optional integrated LED channels"],
  "options": ["full TV walls or single accent sections", "floor-to-ceiling or wainscot height", "LED strips between slats or behind panels", "matching slat doors and closet fronts", "sound-dampening acoustic backing"],
  "detail": "Walnut slats change how a room feels more than almost any other single upgrade: warmer, quieter and more finished. We use acoustic slat panels with real walnut veneer on a black felt backing, cut and fitted on site so seams land exactly where the design puts them. Corners, outlets and baseboards are worked around by hand - no gaps, no trim shortcuts. Behind a TV, slats pair with a floating cabinet and backlighting; in an entry or bedroom they carry the room on their own.",
  "faqs": [
-  ("How much does a walnut slat wall cost in {city}?", "A walnut slat accent wall in {city} starts at $2,500 for a standard TV-wall section. Full-width and floor-to-ceiling layouts are priced by the written estimate after your design preview - materials and labor are itemized, nothing is bundled into a mystery number."),
+  ("How much does a walnut slat wall cost in {city}?", "A walnut slat accent wall in {city} starts at $3,500 for a standard TV-wall section. Full-width and floor-to-ceiling layouts are priced by the written estimate after your design preview - materials and labor are itemized, nothing is bundled into a mystery number."),
   ("Are the slats real wood?", "The acoustic panels we install use real walnut veneer over an MDF core with a recycled felt backing. You get the grain, warmth and sound dampening of wood with the straightness a wall this visible demands."),
   ("Do slat walls help with echo?", "Yes. The felt backing absorbs mid and high frequencies, which is why slat walls are popular in open-plan living rooms and media rooms with hard floors - the room sounds calmer, not just looks it."),
   ("Can slats go around corners and doors?", "Yes. Panels are cut on site for corners, outlets and door casings, and we offer matching slat-faced hidden doors when a door sits inside the accent wall."),
@@ -74,13 +74,13 @@ SERVICES = [
  "slug": "accent-walls",
  "name": "Accent Walls & Decorative Panels",
  "short": "accent wall",
- "price_from": 2500,
+ "price_from": 3500,
  "hero_line": "Decorative panel and accent walls for living rooms, bedrooms, entries and hallways - one wall that changes the whole home.",
  "materials": ["walnut slat and fluted panels", "painted decorative MDF panels", "limewash and roman clay finishes", "upholstered and fabric panels for bedrooms", "trim and molding compositions"],
  "options": ["bedroom headboard walls", "entry and hallway statements", "dining room feature walls", "staircase walls", "multi-room packages with one design language"],
  "detail": "DecorWall started with TV walls, but the same craft applies anywhere a flat painted wall is wasting the room: behind a bed, along an entry, up a staircase. We design the panel layout to the wall's proportions, mix materials where it helps - slats with painted panels, roman clay with walnut - and finish edges and transitions like furniture. Multi-room packages keep one design language through the home so the rooms feel planned together.",
  "faqs": [
-  ("How much does an accent wall cost in {city}?", "A single decorative panel accent wall in {city} starts at $2,500. Bedrooms, entries and stair walls are priced in a written estimate after the design preview; multi-room packages price better per wall than one-offs."),
+  ("How much does an accent wall cost in {city}?", "A single decorative panel accent wall in {city} starts at $3,500. Bedrooms, entries and stair walls are priced in a written estimate after the design preview; multi-room packages price better per wall than one-offs."),
   ("Which rooms benefit most from an accent wall?", "The wall you see first: entry walls, the wall behind the bed, and the living-room wall opposite the entry. In open-plan homes one strong wall also helps define zones without building partitions."),
   ("Can you match my existing style?", "Yes. The design preview starts from a photo of your room, so panel style, color and material are chosen against your floors, furniture and light - not from a catalog page."),
   ("How long does one accent wall take?", "Most single accent walls take 1 to 3 working days on site once materials are ready. Panel packages for several rooms are scheduled back-to-back so the whole project finishes in one run."),

@@ -8,7 +8,7 @@ FAQ_ALT = {
  ("What starts the project?", "One photo. Send it through the form and we come back with a design concept for your room and an estimate range. Approving that concept is what turns it into a scheduled project."),
 ],
 "walnut-slat-walls": [
- ("How much does a walnut slat wall cost in {city}?", "Slat walls in {city} start at $2,500 for a TV-wall section in real walnut veneer. Larger walls scale with area and detail - corners, LED channels and matching doors are each priced in the itemized estimate you approve before we start."),
+ ("How much does a walnut slat wall cost in {city}?", "Slat walls in {city} start at $3,500 for a TV-wall section in real walnut veneer. Larger walls scale with area and detail - corners, LED channels and matching doors are each priced in the itemized estimate you approve before we start."),
  ("Are the slats real wood?", "The visible face is real walnut veneer - actual wood grain, not a print - bonded to an engineered core with an acoustic felt back. It stays straight like an engineered product and looks and feels like walnut because it is walnut."),
  ("Do slat walls help with echo?", "Noticeably, yes. The felt backing soaks up the reflections that make open rooms sound harsh. Clients notice it most in living rooms with tile or hardwood and in home theaters."),
  ("Can slats go around corners and doors?", "Corners, outlets and casings are cut and fitted on site. Where a door falls inside the wall, we can face it in matching slats so it disappears into the rhythm."),
@@ -29,7 +29,7 @@ FAQ_ALT = {
  ("Can a fireplace be added to a media wall I already have planned?", "Best decided at design time - clearances and framing are planned around the unit. Send your room photo and we will lay the composition out with the fireplace sized in."),
 ],
 "accent-walls": [
- ("How much does an accent wall cost in {city}?", "One panel accent wall in {city} starts at $2,500. Headboard walls, entries and stair walls are quoted per design after the free preview; combining rooms into one project lowers the per-wall price."),
+ ("How much does an accent wall cost in {city}?", "One panel accent wall in {city} starts at $3,500. Headboard walls, entries and stair walls are quoted per design after the free preview; combining rooms into one project lowers the per-wall price."),
  ("Which rooms benefit most from an accent wall?", "The first wall a room shows you: behind the bed, across from the entry, along the stairs. In open plans, one strong wall also quietly organizes the space into zones."),
  ("Can you match my existing style?", "The preview is designed from your room's photo, so panel profile, color and material are chosen against what you already own. Traditional, modern and transitional rooms each get a different treatment."),
  ("How long does one accent wall take?", "One to three working days on site for a single wall once materials are ready. Multi-room packages run back-to-back so the home is finished in one visit window."),
