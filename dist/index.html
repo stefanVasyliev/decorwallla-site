@@ -151,13 +151,6 @@
      stage is sized by the script so the chosen wall width fills it. Materials are textures taken from
      DecorWall's own project photos. */
   .calc-side { position: sticky; top: 96px; }
-  /* Photo preview: a real project photo that changes with every option picked.
-     The image crossfades (two stacked layers would jump on slow phones; a single img
-     with an opacity transition is smoother and cheaper). */
-  .pv-photo { margin: 0 0 14px; }
-  .pv-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 2px; transition: opacity .35s ease; }
-  .pv-photo img.is-fading { opacity: 0; }
-  .pv-photo figcaption { margin-top: 8px; color: rgba(255, 255, 255, 0.65); font-size: 13px; }
   .pv { position: relative; --glow: rgba(255, 176, 98, .85); --glow-soft: rgba(255, 176, 98, .5); }
   /* Room tone: a light room gets a pale floor, a dark room the warm wood floor. */
   .pv.room-light .pv-floor { background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .08) 0 1px, transparent 1px calc(var(--ft) * 1.6)), linear-gradient(#d8c9b4, #c4b096); }
@@ -299,10 +292,6 @@
     .calc-body { grid-template-columns: 1fr; }
     /* Phones and tablets: the preview stays pinned under the header while the options scroll past. */
     .calc-side { position: sticky; top: 64px; z-index: 5; order: -1; margin: 0 calc(var(--pad) * -1); padding: 8px var(--pad) 10px; background: var(--ink); box-shadow: 0 14px 18px -8px var(--ink); }
-    /* On phones the photo stays short so the options are reachable with one thumb. */
-    .pv-photo { margin-bottom: 10px; }
-    .pv-photo img { aspect-ratio: 16 / 7; }
-    .pv-photo figcaption { margin-top: 6px; font-size: 12px; }
     .pv-cap { margin-top: 6px; font-size: 11px; }
     /* The bottom bar already shows the estimate on small screens. */
     .calc-total { display: none; }
@@ -421,10 +410,6 @@
       <div class="calc-body" id="builder">
         <form class="calc-form" data-calc></form>
         <div class="calc-side">
-          <figure class="pv-photo">
-            <img data-pv-img src="/assets/styles/minimalist-tv-wall.webp" alt="Wall design preview" fetchpriority="high">
-            <figcaption data-pv-photo-cap>Walnut Slat Wall</figcaption>
-          </figure>
           <div class="pv" data-pv aria-hidden="true">
             <div class="pv-stage" data-stage>
               <div class="pv-floor"></div>
@@ -847,15 +832,6 @@
     { id: 'dark',  name: 'Dark room' },
     { id: 'light', name: 'Light room' },
   ];
-  // Real project photos, one per project and per style. The photo changes with every pick.
-  const PHOTOS = {
-    media: '/assets/styles/full-built-in.webp', slat: '/assets/styles/minimalist-tv-wall.webp',
-    stone: '/assets/styles/stone-marble.webp', fire: '/assets/styles/fireplace-wall.webp',
-    accent: '/assets/styles/shiplap-panels.webp', builtin: '/assets/styles/full-built-in.webp',
-    'clay-oak': '/assets/styles/roman-clay-fluted-oak.webp', shiplap: '/assets/styles/shiplap-panels.webp',
-    cabinet: '/assets/styles/floating-cabinet.webp', clay: '/assets/styles/roman-clay-minimalist.webp',
-    minimal: '/assets/styles/minimalist-tv-wall.webp',
-  };
   // Base colour of each slat finish, used when the layout is drawn without the photo texture.
   const FIN_COLORS = { walnut: '#5d4128', oak: '#b99a6b', 'white-oak': '#d9c6a8', teak: '#8a5a33', black: '#171717', gray: '#9a9a96' };
 
@@ -1054,30 +1030,6 @@
     pvCeil.textContent = `Ceiling ${h} ft`;
   }
 
-  // ----- Photo preview: a real project photo that changes with every pick -----
-  const pvImg = document.querySelector('[data-pv-img]');
-  const pvPhotoCap = document.querySelector('[data-pv-photo-cap]');
-  function updatePhoto(p) {
-    const key = p.style !== 'none' ? p.style : p.project;
-    const src = PHOTOS[key] || PHOTOS[p.project];
-    const fin = byId(FINISHES, p.finish);
-    const cap = `${lookName(p)}${hasSlats(p) && fin ? ' · ' + fin.name : ''}`;
-    pvPhotoCap.textContent = cap;
-    pvImg.alt = cap + ' - design concept';
-    if (pvImg.getAttribute('src') !== src) {
-      // Swap at once (the photo is preloaded, so it is already cached); the fade
-      // only softens the cut. The timer is a fallback for a slow or failed load,
-      // so the picture never stays invisible.
-      pvImg.classList.add('is-fading');
-      pvImg.src = src;
-      const show = () => pvImg.classList.remove('is-fading');
-      pvImg.onload = show;
-      setTimeout(show, 400);
-    }
-  }
-  // Preload every photo once, so switching is instant even on a slow connection.
-  Object.values(PHOTOS).forEach((s) => { const i = new Image(); i.src = s; });
-
   // ----- Totals, quote links -----
   const totalEl = document.querySelector('[data-total]');
   const noteEl = document.querySelector('[data-total-note]');
@@ -1143,7 +1095,6 @@
     quoteBtn.href = waLink(summary);
     syncForm(p, summary, big);
     drawPreview(p);
-    updatePhoto(p);
   }
 
   // The estimate form further down picks up what was built here: the project chip, and the full
